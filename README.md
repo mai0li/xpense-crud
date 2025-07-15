@@ -38,6 +38,8 @@ API RESTful desenvolvida com NestJS para controle de despesas, com autenticaçã
 
 ## Como rodar o projeto
 
+### Execução tradicional
+
 ```bash
 # Instalar dependências
 yarn install
@@ -49,6 +51,109 @@ yarn start
 
 # Executar suite de testes
 yarn test
+```
+
+### Execução com Docker
+
+#### Pré-requisitos
+- Docker
+- Docker Compose
+
+#### Configuração
+
+1. **Configure as variáveis de ambiente:**
+   ```bash
+   # Copie o arquivo de exemplo
+   cp .env.example .env
+   
+   # Edite o arquivo .env com suas configurações
+   # Especialmente as variáveis SMTP_* para envio de emails
+   ```
+
+2. **Execute com Docker Compose:**
+   ```bash
+   # Construir e executar todos os serviços
+   docker-compose up --build
+   
+   # Ou executar em background
+   docker-compose up -d --build
+   ```
+
+3. **A aplicação estará disponível em:**
+   - API: http://localhost:3000
+   - Documentação Swagger: http://localhost:3000/api
+   - PostgreSQL: localhost:5432
+
+#### Comandos úteis
+
+```bash
+# Parar todos os serviços
+docker-compose down
+
+# Parar e remover volumes (limpa o banco)
+docker-compose down -v
+
+# Ver logs da aplicação
+docker-compose logs app
+
+# Ver logs do banco
+docker-compose logs db
+
+# Executar comandos dentro do container
+docker-compose exec app yarn test
+
+# Acessar shell do container
+docker-compose exec app sh
+```
+
+#### Usando o Makefile (opcional)
+
+O projeto inclui um Makefile com comandos convenientes:
+
+```bash
+# Instalar dependências
+make install
+
+# Executar com Docker
+make docker-up
+
+# Parar Docker
+make docker-down
+
+# Executar testes
+make test
+
+# Ver todos os comandos disponíveis
+make help
+```
+
+#### Estrutura dos serviços
+
+- **app**: Aplicação NestJS
+- **db**: PostgreSQL 15
+
+#### Variáveis de ambiente para Docker
+
+O Docker Compose utiliza as variáveis do arquivo `.env`. As principais são:
+
+```env
+# Banco de dados (PostgreSQL no Docker)
+DB_TYPE=postgres
+DB_HOST=db
+DB_PORT=5432
+DB_USERNAME=xpense_user
+DB_PASSWORD=xpense_password
+DB_DATABASE=xpense_db
+
+# SMTP (configure com seus dados)
+SMTP_HOST=seu-smtp-host
+SMTP_PORT=587
+SMTP_USER=seu-email
+SMTP_PASS=sua-senha
+SMTP_FROM=seu-email
+
+# JWT
+JWT_SECRET=seu-jwt-secret-super-seguro
 ```
 
 ## Testes
@@ -66,7 +171,10 @@ yarn test
 ## Observações
 
 - Para produção, configurar corretamente as variáveis de ambiente e SMTP
-- O projeto utiliza SQLite para facilitar testes locais
+- O projeto utiliza SQLite para desenvolvimento local tradicional
+- Com Docker, utiliza PostgreSQL para maior compatibilidade com produção
+- O Docker Compose configura automaticamente o banco e as dependências
+- Certifique-se de configurar as variáveis SMTP_* no arquivo .env para o envio de emails funcionar
 
 ---
 
