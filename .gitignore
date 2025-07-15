@@ -1,0 +1,46 @@
+# Node
+node_modules/
+dist/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+
+# VSCode
+.vscode/
+
+# SQLite
+*.sqlite
+*.sqlite3
+*.db
+xpense.sqlite
+database.sqlite
+
+# Cache directories
+.cache/
+.parcel-cache/
+.nyc_output/
+
+# Temporary folders
+tmp/
+temp/
+
+# IDE
+.idea/
+*.swp
+*.swo

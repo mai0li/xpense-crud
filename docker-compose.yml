@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: usuario_db
+      POSTGRES_PASSWORD: senha_db
+      POSTGRES_DB: xpense_crud
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: usuario_db
+      DB_PASSWORD: senha_db
+      DB_NAME: xpense_crud
+      JWT_SECRET: sua_chave_secreta
+    ports:
+      - "3000:3000"
+    command: ["node", "dist/main"]
+
+volumes:
+  pgdata:
